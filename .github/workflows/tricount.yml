@@ -2,8 +2,8 @@ name: Sincronizar Tricount
 
 on:
   schedule:
-    - cron: "17 4 * * *"   # cada día hacia las 5-6 de la mañana (hora de España)
-  workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
+    - cron: "17 4 * * *"   # cada dÃ­a hacia las 5-6 de la maÃ±ana (hora de EspaÃ±a)
+  workflow_dispatch:         # botÃ³n "Run workflow" para lanzarlo a mano
 
 permissions:
   contents: write
@@ -25,6 +25,7 @@ jobs:
           cd /tmp/tx
           uv sync
           uv run python "$GITHUB_WORKSPACE/scripts/probar_version.py"
+          for id in $TRICOUNT_IDS; do echo "::add-mask::$id"; done
           mkdir -p /tmp/out
           uv run tricount-extractor -id $TRICOUNT_IDS -f /tmp/out
 
